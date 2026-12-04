@@ -1,0 +1,16 @@
+# Lab 20 evaluation config — guardrails are a HARD requirement (see lab guide, step 2).
+guardrails:
+  max_turns: 20            # stop the conversation after 20 assistant turns
+  max_budget_usd: 15.00    # stop the WHOLE job when cumulative cost (agent + simulator) reaches the cap
+  request_timeout_sec: 45
+  max_retries: 3           # retries of an attempt aborted by a 429 from the model API
+
+seed: "lab20-2026-12-03"   # base seed; per-attempt seed = f"{seed}|{task_id}|{trial}|{attempt}"
+
+benchmarks:
+  tau2-bench-retail:
+    tasks_file: benchmarks/tau2_bench_lite/data/tasks.json
+    simulator_override: null
+  bfcl-multi-turn:
+    tasks_file: benchmarks/bfcl_lite/tasks.json
+    simulator_override: scripted   # BFCL multi-turn has scripted user turns (no LLM simulator)

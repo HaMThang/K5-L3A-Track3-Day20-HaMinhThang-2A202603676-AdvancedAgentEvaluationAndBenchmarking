@@ -1,0 +1,8 @@
+# Block 3 — how much of a failure bucket the team can realistically remove in ONE sprint (0..1).
+# Agreed with the TA; used for the Frequency x Fix-Leverage priority matrix.
+"Policy / Reasoning Violation": 0.6
+"Tool Schema / Arg Error": 0.7
+"Context / State Tracking Loss": 0.4
+"Simulator / Ambiguity Breakdown": 0.2
+"Harness / Infra Error": 0.9
+"Other": 0.0

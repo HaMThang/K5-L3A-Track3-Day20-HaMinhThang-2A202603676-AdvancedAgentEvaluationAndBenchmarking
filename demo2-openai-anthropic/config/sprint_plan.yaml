@@ -1,0 +1,7 @@
+# Planned evaluation load for sprints N21-N23 (full dev-slice runs with the frozen protocol).
+sprints:
+  N21: {full_runs: 3}
+  N22: {full_runs: 3}
+  N23: {full_runs: 2}
+regression_runs: 1          # final regression check before C-M2
+safety_margin: 0.25         # +25% for retries / re-runs

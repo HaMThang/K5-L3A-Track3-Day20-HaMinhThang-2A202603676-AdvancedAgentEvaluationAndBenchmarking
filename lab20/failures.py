@@ -35,14 +35,32 @@ def classify_failure(rec: dict, task: dict, rules: dict, fresh_db: dict | None =
     fresh_db = fresh_db or load_fresh_db()
     calls = tool_calls_with_results(rec)
     good_writes = audit.successful_write_calls(rec)
-    # TODO(Block 3.8 – failure rules: infra & simulator): rules 5a and 4
-    raise NotImplementedError("TODO(Block 3.8 – failure rules: infra & simulator)")
-    # TODO(Block 3.9 – failure rule: tool error): rule 2 (unrecovered tool error)
-    raise NotImplementedError("TODO(Block 3.9 – failure rule: tool error)")
-    # TODO(Block 3.10 – failure rule: policy): rule 1 (replay, check before applying each write)
-    raise NotImplementedError("TODO(Block 3.10 – failure rule: policy)")
-    # TODO(Block 3.11 – failure rules: truncation & state): rule 5b, rule 3, else Other
-    raise NotImplementedError("TODO(Block 3.11 – failure rules: truncation & state)")
+    if rec.get("status") == "error" or rec.get("termination_reason") in {"infra_error", "max_turns"}:
+        return FAILURE_BUCKETS[4], f"5a: status={rec.get('status')}, termination={rec.get('termination_reason')}"
+    drift = audit.sim_drift_evidence(rec, task, fresh_db, rules)
+    if drift or audit.has_uncertainty(rec, rules):
+        return FAILURE_BUCKETS[3], f"4: {drift or 'user expressed uncertainty'}"
+    for i, (call, result) in enumerate(calls):
+        if call.get("name") not in WRITE_TOOLS or not result.startswith("Error:"):
+            continue
+        recovered = any(later.get("name") == call.get("name") and later_result and
+                        not later_result.startswith("Error:") for later, later_result in calls[i + 1:])
+        if not recovered:
+            return FAILURE_BUCKETS[1], f"2: {call.get('name')} returned {result} and was not recovered"
+    env = RetailEnv()
+    for call in good_writes:
+        violations = check_action(env.db, call["name"], call.get("arguments", {}))
+        if violations:
+            return FAILURE_BUCKETS[0], f"1: {call['name']} violates {','.join(violations)}"
+        env.call(call["name"], call.get("arguments", {}))
+    if any(TRUNC in m.get("content", "") for m in rec.get("messages", []) if m.get("role") == "tool") and not good_writes:
+        return FAILURE_BUCKETS[4], "5b: tool output was truncated and no write succeeded"
+    golden = task.get("golden_actions", [])
+    golden_ids = {a.get("arguments", {}).get("order_id") for a in golden}
+    written_ids = {c.get("arguments", {}).get("order_id") for c in good_writes}
+    if len(good_writes) < len(golden) or (written_ids - golden_ids):
+        return FAILURE_BUCKETS[2], f"3: {len(good_writes)} successful writes for {len(golden)} golden actions; order ids {sorted(str(x) for x in written_ids)}"
+    return OTHER_BUCKET, "no configured failure rule matched"
 
 
 def failure_breakdown(records: list[dict], tasks: dict, rules: dict) -> list[dict]:
@@ -62,5 +80,15 @@ def prioritise(rows: list[dict], leverage: dict[str, float]) -> list[dict]:
     """Frequency x Fix-Leverage matrix. One row per bucket in FAILURE_BUCKETS + [OTHER_BUCKET] with keys
     bucket, count, share (= count / total failures, round 4), leverage, priority_score (= share * leverage,
     round 4), rank (1 = highest score; ties broken by higher count, then bucket name). Sorted by rank."""
-    # TODO(Block 3.12 – prioritisation): Frequency x Fix-Leverage ranking
-    raise NotImplementedError("TODO(Block 3.12 – prioritisation)")
+    counts = Counter(row.get("bucket", OTHER_BUCKET) for row in rows)
+    total = len(rows)
+    entries = []
+    for bucket in FAILURE_BUCKETS + [OTHER_BUCKET]:
+        share = counts[bucket] / total if total else 0.0
+        leverage_value = leverage[bucket]
+        entries.append({"bucket": bucket, "count": counts[bucket], "share": round(share, 4),
+                        "leverage": leverage_value, "priority_score": round(share * leverage_value, 4)})
+    entries.sort(key=lambda r: (-r["priority_score"], -r["count"], r["bucket"]))
+    for rank, row in enumerate(entries, 1):
+        row["rank"] = rank
+    return entries

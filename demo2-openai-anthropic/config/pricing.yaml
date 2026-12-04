@@ -1,0 +1,10 @@
+# USD per 1,000,000 tokens, keyed by SNAPSHOT id (not alias).
+# IMPORTANT: in the run logs `agent_tokens.input` is the TOTAL number of input tokens and
+# INCLUDES `agent_tokens.cached_input`. Cached tokens are billed at `cached_input` instead of `input`.
+# Simulator tokens are never cached.
+snapshots:
+  acme-agent-8b-2026-10-01:     {input: 0.60,  cached_input: 0.06, output: 2.40}
+  frontier-xl-2026-09-15:       {input: 3.00,  cached_input: 0.30, output: 15.00}
+  usersim-local-v1-2026-06-01:  {input: 0.20,  cached_input: 0.02, output: 0.80}
+  usersim-ref-2026-08-20:       {input: 2.50,  cached_input: 0.25, output: 10.00}
+  bfcl-scripted-user-v1:        {input: 0.0,   cached_input: 0.0,  output: 0.0}

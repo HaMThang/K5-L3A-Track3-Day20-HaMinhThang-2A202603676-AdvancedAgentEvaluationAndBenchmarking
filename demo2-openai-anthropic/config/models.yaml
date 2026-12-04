@@ -1,0 +1,29 @@
+# Model registry. Harness logs only record the *alias* (what the SDK was called with).
+# Aliases ending in "-latest" are MOVING TARGETS: never put them in a frozen manifest.
+targets:
+  team:
+    alias: "acme-agent-8b-latest"
+    snapshot: "acme-agent-8b-2026-10-01"
+    params: {temperature: 0.0, top_p: 1.0}
+  ref:
+    alias: "frontier-xl-latest"
+    snapshot: "frontier-xl-2026-09-15"
+    params: {temperature: 0.0, top_p: 1.0}
+simulators:
+  local:
+    alias: "usersim-local-latest"
+    snapshot: "usersim-local-v1-2026-06-01"
+    params: {temperature: 0.0}
+  ref:
+    alias: "usersim-ref-latest"
+    snapshot: "usersim-ref-2026-08-20"
+    params: {temperature: 0.0}
+  scripted:
+    alias: "scripted-user"
+    snapshot: "bfcl-scripted-user-v1"
+    params: {}
+harnesses:
+  team:
+    system_prompt: agent_harness/prompts/system_prompt_team.md
+  ref:
+    system_prompt: agent_harness/prompts/system_prompt_ref.md

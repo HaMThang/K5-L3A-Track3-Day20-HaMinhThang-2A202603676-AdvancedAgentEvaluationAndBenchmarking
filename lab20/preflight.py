@@ -34,6 +34,12 @@ def sha256_file(path: str | Path) -> str:
     return h.hexdigest()
 
 
+def _checkout_stable_sha256(path: str | Path) -> str:
+    """Hash text files consistently across Git's core.autocrlf checkouts (LF and CRLF)."""
+    data = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
 def tree_sha256(root: str | Path) -> str:
     """Content hash of a directory tree (used to pin vendored repos without .git).
 
@@ -55,7 +61,7 @@ def tree_sha256(root: str | Path) -> str:
         files.append((p.relative_to(root).as_posix(), p))
     h = hashlib.sha256()
     for rel, p in sorted(files):
-        h.update(f"{rel}\0{sha256_file(p)}\n".encode())
+        h.update(f"{rel}\0{_checkout_stable_sha256(p)}\n".encode())
     return h.hexdigest()
 
 
@@ -116,7 +122,7 @@ def verify_checksums(sums_file: str | Path) -> dict[str, bool]:
         digest, rel = line.split(maxsplit=1)
         rel = rel.lstrip("*")
         p = base / rel
-        out[rel] = p.is_file() and sha256_file(p) == digest.lower()
+        out[rel] = p.is_file() and _checkout_stable_sha256(p) == digest.lower()
     return out
 
 
@@ -168,8 +174,36 @@ def verify_pilot(out_dir: str | Path, expected_tasks: int = 3) -> list[str]:
         (report the offending task_id/trial/attempt);
       * no record ended with an environment problem: status 'error' or termination_reason 'infra_error'.
     """
-    # TODO(Pre-flight 3 – pilot check): implement the pilot checks listed in the docstring
-    raise NotImplementedError("TODO(Pre-flight 3 – pilot check)")
+    path = Path(out_dir) / "results.jsonl"
+    if not path.is_file():
+        return [f"missing pilot results: {path}"]
+    try:
+        records = read_jsonl(path)
+    except (OSError, ValueError) as exc:
+        return [f"cannot read pilot results: {exc}"]
+    problems = []
+    task_ids = {r.get("task_id") for r in records}
+    if len(task_ids) != expected_tasks:
+        problems.append(f"expected {expected_tasks} distinct task ids, found {len(task_ids)}")
+    fresh = fresh_db_hash()
+    for i, rec in enumerate(records, 1):
+        label = f"record {i} ({rec.get('task_id')}/{rec.get('trial')}/{rec.get('attempt')})"
+        for key, typ in PILOT_REQUIRED.items():
+            if key not in rec or not isinstance(rec[key], typ):
+                problems.append(f"{label}: missing/invalid {key}")
+        if rec.get("status") not in {"pass", "fail", "error"}:
+            problems.append(f"{label}: invalid status {rec.get('status')!r}")
+        for section, keys in (("agent_tokens", ("input", "cached_input", "output")),
+                              ("sim_tokens", ("input", "output"))):
+            tokens = rec.get(section)
+            for key in keys:
+                if not isinstance(tokens, dict) or not isinstance(tokens.get(key), int) or isinstance(tokens.get(key), bool):
+                    problems.append(f"{label}: invalid {section}.{key}")
+        if rec.get("initial_db_hash") != fresh:
+            problems.append(f"{label}: dirty initial DB")
+        if rec.get("status") == "error" or rec.get("termination_reason") == "infra_error":
+            problems.append(f"{label}: infra error in pilot")
+    return problems
 
 
 def should_fallback(health_events: list[dict], spent_usd: float, budget_usd: float,
@@ -184,5 +218,22 @@ def should_fallback(health_events: list[dict], spent_usd: float, budget_usd: flo
     Return (decision, reason) where reason is a short English sentence that mentions the longest streak in
     minutes (1 decimal) or the budget figures.
     """
-    # TODO(Pre-flight 4 – fallback rule): decide whether to switch to BFCL multi-turn
-    raise NotImplementedError("TODO(Pre-flight 4 – fallback rule)")
+    if spent_usd > budget_usd:
+        return True, f"Spend ${spent_usd:.2f} exceeded budget ${budget_usd:.2f}; fallback required."
+    events = sorted(health_events, key=lambda e: datetime.fromisoformat(e["ts"].replace("Z", "+00:00")))
+    longest = 0.0
+    streak_start = streak_end = None
+    for event in events:
+        stamp = datetime.fromisoformat(event["ts"].replace("Z", "+00:00"))
+        if event.get("ok"):
+            if streak_start is not None:
+                longest = max(longest, (streak_end - streak_start).total_seconds() / 60)
+            streak_start = streak_end = None
+        elif streak_start is None:
+            streak_start = streak_end = stamp
+        else:
+            streak_end = stamp
+    if streak_start is not None:
+        longest = max(longest, (streak_end - streak_start).total_seconds() / 60)
+    return (longest > window_min,
+            f"Longest continuous simulator failure streak: {longest:.1f} minutes; threshold {window_min:.1f} minutes.")

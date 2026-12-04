@@ -1,0 +1,7 @@
+trajectory_id,auditor,audit_label
+traj_010,teammate_B,Ambiguous-Instruction
+traj_024,teammate_B,Simulator-Drift
+traj_029,teammate_B,Simulator-Drift
+traj_035,teammate_B,Valid
+traj_040,teammate_B,Ambiguous-Instruction
+traj_058,teammate_B,Valid

@@ -1,0 +1,7 @@
+{
+ "release": "lab20-harness-c-m1",
+ "release_sha": "3f9d2c61b8a0e47d5c1f92b6e0a84d7c3b5e1f28",
+ "tree_sha256": "6acc0359ba337800a7d7b87cb2275d1db4e79aec0a4f1cac52823250099e88f2",
+ "tree_hash_algorithm": "see lab20/preflight.py::tree_sha256",
+ "note": "Instructor release of the team harness for C-M1. Teams modify it from N21 on."
+}

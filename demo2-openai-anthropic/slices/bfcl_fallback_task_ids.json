@@ -1,0 +1,26 @@
+{
+ "slice": "bfcl_fallback",
+ "benchmark": "bfcl-multi-turn",
+ "task_ids": [
+  "bfcl_mt_000",
+  "bfcl_mt_001",
+  "bfcl_mt_002",
+  "bfcl_mt_003",
+  "bfcl_mt_004",
+  "bfcl_mt_005",
+  "bfcl_mt_006",
+  "bfcl_mt_007",
+  "bfcl_mt_008",
+  "bfcl_mt_009",
+  "bfcl_mt_010",
+  "bfcl_mt_011",
+  "bfcl_mt_012",
+  "bfcl_mt_013",
+  "bfcl_mt_014",
+  "bfcl_mt_015",
+  "bfcl_mt_016",
+  "bfcl_mt_017",
+  "bfcl_mt_018",
+  "bfcl_mt_019"
+ ]
+}

@@ -1,0 +1,1 @@
+Run 0 pass^1=0.4300 and Run 3 pass^1=0.9000; the total gap is +47 passes (+47.00 percentage points). Attribution: Harness +24 (+51.1% of gap), Simulator +7 (+14.9% of gap), Model +16 (+34.0% of gap). Harness has the largest absolute delta and is priority #1. Replication residual versus GV is +0 passes (+0.00 percentage points).

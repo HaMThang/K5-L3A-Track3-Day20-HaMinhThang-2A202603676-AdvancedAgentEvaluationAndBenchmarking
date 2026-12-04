@@ -1,0 +1,19 @@
+{
+  "run_id": "live-openai-target__anthropic-simulator",
+  "benchmark": "tau2-bench-retail",
+  "config": {
+    "target_provider": "OpenAI",
+    "target_model": "gpt-6-luna",
+    "simulator_provider": "Anthropic",
+    "user_simulator": "claude-haiku-5-5"
+  },
+  "task_ids_file": "D:\\AI20-lab\\K5-L3A-Track3-Day20-HaMinhThang-2A202603676-AdvancedAgentEvaluationAndBenchmarking\\demo2-openai-anthropic\\slices\\retail_dev_clean_task_ids.json",
+  "task_set_sha256": "20d4a03bdf2a09d60f69334680ba53324b982d3d4f53dc4ca3dd50cec31a8ae5",
+  "n_tasks": 8,
+  "n_trials": 1,
+  "completed_trials": 7,
+  "attempts": 8,
+  "spent_usd": 0.0084716,
+  "max_budget_usd": 1.0,
+  "stopped_early": false
+}

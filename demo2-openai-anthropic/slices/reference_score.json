@@ -1,0 +1,18 @@
+{
+ "benchmark": "tau2-bench-retail",
+ "benchmark_commit_sha": "7c1e4b9a2f05d8e3b6a41c90d2e7f5a8b3c6d1e0",
+ "task_ids_file": "slices/retail_dev_task_ids.json",
+ "task_set_sha256": "7bb4a7d6935012bb6d90cf664a89161de8c853daf7329fc1fa4aaa7a2b13a276",
+ "config": {
+  "harness": "ref",
+  "simulator": "ref",
+  "model": "ref",
+  "target_model": "frontier-xl-2026-09-15",
+  "user_simulator": "usersim-ref-2026-08-20"
+ },
+ "n_trials": 2,
+ "trials": 100,
+ "passes": 90,
+ "pass_1": 0.9,
+ "note": "Reference score published by the GV. Compare with your Run 3 on the SAME task ids and n_trials."
+}

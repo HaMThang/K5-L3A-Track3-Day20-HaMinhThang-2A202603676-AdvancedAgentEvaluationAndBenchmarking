@@ -1,0 +1,4 @@
+# sha256 of the slice files published by the GV (sha256sum format)
+33ab0f64e2c76de80ab56ef131957ac8e09bdee9c08091a92a8cd1df1d2b401e  retail_dev_task_ids.json
+6e679b1671363ff9f07370ea966a6311f1e4c7861f20e22c4758af3e057f44ee  bfcl_fallback_task_ids.json
+776793043750e2220fa1151325d890fc35f4a4f874835c737d5284f999ea22e5  reference_score.json

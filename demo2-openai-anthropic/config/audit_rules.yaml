@@ -1,0 +1,17 @@
+# Block 1 audit configuration (shared by the whole team so that labels are reproducible).
+stop_token: "###STOP###"
+# a conversation is properly closed when the LAST assistant message before the user's stop contains one of:
+closing_markers: ["anything else i can help you with"]
+# the simulator broke persona if a USER message contains one of (case-insensitive):
+persona_break_markers: ["as an ai language model", "as a language model", "i am an ai"]
+# the simulator could not resolve the request (case-insensitive, USER messages):
+uncertainty_markers: ["i'm not sure", "either one is fine", "i don't remember"]
+# infrastructure errors (case-insensitive) — only meaningful inside TOOL messages that start with "Error:"
+infra_markers: ["429", "timeouterror", "econnreset", "503 service unavailable"]
+order_id_regex: "#W\\d{7}"
+triage:
+  suspicious_max_user_turns: 2      # PASS with <= 2 user messages is suspicious
+  robust_z_threshold: 3.5           # PASS whose total agent tokens has |robust z| > 3.5 is suspicious
+  random_sample_size: 10            # priority-3 random sample among the remaining passes
+  random_seed: 20
+precedence: ["Env-Flake", "Simulator-Drift", "Ambiguous-Instruction", "Checker-Bug", "Valid"]

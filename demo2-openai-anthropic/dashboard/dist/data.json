@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "title": "Demo 2 · OpenAI target × Anthropic simulator",
+    "target_model": "gpt-6-luna",
+    "simulator_model": "claude-haiku-5-5",
+    "benchmark": "tau2-bench-retail",
+    "task_count": 8,
+    "source": "Live API evaluation; sanitized task metrics; no API keys or conversation transcript.",
+    "cost_note": "Recorded provider usage across 10 attempts; the first simulator error returned no token usage, so actual charges may be slightly higher."
+  },
+  "reliability": {
+    "pass_1": 0.5,
+    "pass_1_wilson_ci": [
+      0.21521252682444186,
+      0.7847874731755582
+    ],
+    "pass_k": 0.5,
+    "pass_k_bootstrap_ci": [
+      0.21521252682444186,
+      0.7847874731755582
+    ],
+    "pass_curve": {
+      "1": 0.5
+    }
+  },
+  "economics": {
+    "n_solved": 4,
+    "n_trials": 8,
+    "n_attempts": 10,
+    "agent_cost_total_usd": 0.0099935,
+    "eval_overhead_usd": 0.0020551,
+    "cost_per_solved_task_usd": 0.00301215,
+    "latency_per_solved_task_sec": 14.84725,
+    "p50_latency_sec": 14.416,
+    "p95_latency_sec": 18.474,
+    "wall_clock_total_sec": 150.593,
+    "full_run_cost_usd": 0.0120486,
+    "total_provider_cost_usd": 0.0120486
+  },
+  "stages": [
+    {
+      "id": "config",
+      "checkpoint": "01",
+      "name": "Cấu hình providers",
+      "summary": "OpenAI target · Anthropic simulator · giới hạn chi phí $1",
+      "outputs": [
+        "gpt-6-luna",
+        "claude-haiku-5-5"
+      ]
+    },
+    {
+      "id": "tasks",
+      "checkpoint": "02",
+      "name": "Chọn task benchmark",
+      "summary": "8 tau2 retail tasks trong clean task slice",
+      "outputs": [
+        "8 tasks",
+        "1 trial/task"
+      ]
+    },
+    {
+      "id": "simulate",
+      "checkpoint": "03",
+      "name": "Mô phỏng khách hàng",
+      "summary": "Anthropic Messages API tạo hội thoại cho từng task",
+      "outputs": [
+        "claude-haiku-5-5"
+      ]
+    },
+    {
+      "id": "agent",
+      "checkpoint": "04",
+      "name": "Chạy target agent",
+      "summary": "OpenAI Chat Completions gọi tool trên retail environment",
+      "outputs": [
+        "tool calls",
+        "state transitions"
+      ]
+    },
+    {
+      "id": "score",
+      "checkpoint": "05",
+      "name": "Strict evaluation",
+      "summary": "Pass 4 · fail 4 · API errors 0",
+      "outputs": [
+        "strict reward",
+        "task status"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "checkpoint": "06",
+      "name": "Dashboard & export",
+      "summary": "Tổng hợp kết quả live; transcript không được public",
+      "outputs": [
+        "metrics",
+        "CSV export"
+      ]
+    }
+  ],
+  "audit": {
+    "rows": [
+      {
+        "trajectory_id": "retail_001-t1",
+        "task_id": "retail_001",
+        "raw_status": "pass",
+        "audit_label": "Pass",
+        "action": "Keep",
+        "triage_priority": 4,
+        "strict_status": "PASS",
+        "evidence_note": "Strict task reward: 1; termination: user_stop; 7 turns; $0.001215."
+      },
+      {
+        "trajectory_id": "retail_002-t1",
+        "task_id": "retail_002",
+        "raw_status": "fail",
+        "audit_label": "Agent fail",
+        "action": "Review",
+        "triage_priority": 2,
+        "strict_status": "FAIL",
+        "evidence_note": "Strict task reward: 0; termination: agent_transfer; 5 turns; $0.000824."
+      },
+      {
+        "trajectory_id": "retail_003-t1",
+        "task_id": "retail_003",
+        "raw_status": "fail",
+        "audit_label": "Agent fail",
+        "action": "Review",
+        "triage_priority": 2,
+        "strict_status": "FAIL",
+        "evidence_note": "Strict task reward: 0; termination: agent_transfer; 7 turns; $0.001062."
+      },
+      {
+        "trajectory_id": "retail_004-t1",
+        "task_id": "retail_004",
+        "raw_status": "fail",
+        "audit_label": "Agent fail",
+        "action": "Review",
+        "triage_priority": 2,
+        "strict_status": "FAIL",
+        "evidence_note": "Strict task reward: 0; termination: agent_transfer; 6 turns; $0.000870."
+      },
+      {
+        "trajectory_id": "retail_005-t1",
+        "task_id": "retail_005",
+        "raw_status": "pass",
+        "audit_label": "Pass",
+        "action": "Keep",
+        "triage_priority": 4,
+        "strict_status": "PASS",
+        "evidence_note": "Strict task reward: 1; termination: user_stop; 9 turns; $0.001716."
+      },
+      {
+        "trajectory_id": "retail_008-t1",
+        "task_id": "retail_008",
+        "raw_status": "fail",
+        "audit_label": "Agent fail",
+        "action": "Review",
+        "triage_priority": 2,
+        "strict_status": "FAIL",
+        "evidence_note": "Strict task reward: 0; termination: agent_transfer; 8 turns; $0.001308."
+      },
+      {
+        "trajectory_id": "retail_009-t1",
+        "task_id": "retail_009",
+        "raw_status": "pass",
+        "audit_label": "Pass",
+        "action": "Keep",
+        "triage_priority": 4,
+        "strict_status": "PASS",
+        "evidence_note": "Strict task reward: 1; termination: user_stop; 9 turns; $0.001653."
+      },
+      {
+        "trajectory_id": "retail_010-t1",
+        "task_id": "retail_010",
+        "raw_status": "pass",
+        "audit_label": "Pass",
+        "action": "Keep",
+        "triage_priority": 4,
+        "strict_status": "PASS",
+        "evidence_note": "Strict task reward: 1; termination: user_stop; 8 turns; $0.001541."
+      }
+    ],
+    "exclusions": [],
+    "kappa": null,
+    "stats": [
+      {
+        "audit_label": "Pass",
+        "count": 4,
+        "share": 0.5
+      },
+      {
+        "audit_label": "Agent fail",
+        "count": 4,
+        "share": 0.5
+      },
+      {
+        "audit_label": "API error",
+        "count": 0,
+        "share": 0.0
+      }
+    ]
+  },
+  "ofat": {
+    "runs": [
+      {
+        "label": "Demo 1 · local baseline (reference)",
+        "config": {
+          "harness": "team",
+          "simulator": "local",
+          "model": "team",
+          "target_model": "acme-agent-8b-latest",
+          "user_simulator": "usersim-local-latest"
+        },
+        "pass_1": 0.43,
+        "passes": 43,
+        "completed_trials": 100,
+        "n_total_trials": 100,
+        "spent_usd": 0.770225,
+        "attempts": 104
+      },
+      {
+        "label": "Demo 2 · live providers",
+        "config": {
+          "harness": "Retail tools",
+          "simulator": "Anthropic Haiku 5.5",
+          "model": "OpenAI gpt-6-luna"
+        },
+        "pass_1": 0.5,
+        "passes": 4,
+        "completed_trials": 8,
+        "n_total_trials": 8,
+        "spent_usd": 0.0120486,
+        "attempts": 8
+      }
+    ]
+  },
+  "failures": {
+    "priority": [
+      {
+        "bucket": "Passed",
+        "count": 4
+      },
+      {
+        "bucket": "Agent fail",
+        "count": 4
+      },
+      {
+        "bucket": "API error",
+        "count": 0
+      }
+    ]
+  },
+  "other_share": 0
+}

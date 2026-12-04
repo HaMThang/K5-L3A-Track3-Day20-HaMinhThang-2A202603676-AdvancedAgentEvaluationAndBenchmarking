@@ -1,0 +1,798 @@
+[
+ {
+  "task_id": "bfcl_mt_000",
+  "category": "return",
+  "user_id": "aiko_tanaka_1622",
+  "user_request": "You want to return the Yoga Mat you bought recently, refund to the original payment method. You don't remember the order number. (Order ids: #W9778303)",
+  "instruction": "You are Aiko Tanaka, zip code 92969. You want to return the Yoga Mat you bought recently, refund to the original payment method. You don't remember the order number. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Aiko Tanaka",
+   "zip": "92969",
+   "order_ids": [
+    "#W9778303"
+   ]
+  },
+  "intents": [
+   {
+    "type": "return",
+    "product": "Yoga Mat",
+    "refund_to": "original",
+    "order_id": "#W9778303"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "return_delivered_order_items",
+    "arguments": {
+     "order_id": "#W9778303",
+     "item_ids": [
+      "7397429079"
+     ],
+     "payment_method_id": "credit_card_9731684"
+    }
+   }
+  ],
+  "source_task": "retail_000"
+ },
+ {
+  "task_id": "bfcl_mt_001",
+  "category": "return",
+  "user_id": "sofia_lopez_6345",
+  "user_request": "You want to return the Smart Watch from my order with the Smart Watch, refund to the original payment method. (Order ids: #W2825314)",
+  "instruction": "You are Sofia Lopez, zip code 20332. You want to return the Smart Watch from my order with the Smart Watch, refund to the original payment method. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Sofia Lopez",
+   "zip": "20332",
+   "order_ids": [
+    "#W2825314"
+   ]
+  },
+  "intents": [
+   {
+    "type": "return",
+    "product": "Smart Watch",
+    "refund_to": "original",
+    "order_id": "#W2825314"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "return_delivered_order_items",
+    "arguments": {
+     "order_id": "#W2825314",
+     "item_ids": [
+      "9093651530"
+     ],
+     "payment_method_id": "credit_card_9814702"
+    }
+   }
+  ],
+  "source_task": "retail_001"
+ },
+ {
+  "task_id": "bfcl_mt_002",
+  "category": "modify",
+  "user_id": "ava_moore_5753",
+  "user_request": "You want to change the shipping address of order #W7331877 to 709 Lakeview Dr, Madison, WI 80859, USA. (Order ids: #W7331877)",
+  "instruction": "You are Ava Moore, zip code 87406. You want to change the shipping address of order #W7331877 to 709 Lakeview Dr, Madison, WI 80859, USA. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Ava Moore",
+   "zip": "87406",
+   "order_ids": [
+    "#W7331877"
+   ]
+  },
+  "intents": [
+   {
+    "type": "modify_address",
+    "product": "Water Bottle",
+    "order_id": "#W7331877",
+    "address": {
+     "address1": "709 Lakeview Dr",
+     "address2": "",
+     "city": "Madison",
+     "country": "USA",
+     "state": "WI",
+     "zip": "80859"
+    }
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "modify_pending_order_address",
+    "arguments": {
+     "order_id": "#W7331877",
+     "address": {
+      "address1": "709 Lakeview Dr",
+      "address2": "",
+      "city": "Madison",
+      "country": "USA",
+      "state": "WI",
+      "zip": "80859"
+     }
+    }
+   }
+  ],
+  "source_task": "retail_004"
+ },
+ {
+  "task_id": "bfcl_mt_003",
+  "category": "exchange",
+  "user_id": "omar_khan_8799",
+  "user_request": "You want to exchange the Yoga Mat from my order with the Yoga Mat for the thickness 6mm, color purple version. (Order ids: #W2166158)",
+  "instruction": "You are Omar Khan, zip code 52735. You want to exchange the Yoga Mat from my order with the Yoga Mat for the thickness 6mm, color purple version. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Omar Khan",
+   "zip": "52735",
+   "order_ids": [
+    "#W2166158"
+   ]
+  },
+  "intents": [
+   {
+    "type": "exchange",
+    "product": "Yoga Mat",
+    "new_options": {
+     "thickness": "6mm",
+     "color": "purple"
+    },
+    "order_id": "#W2166158"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "exchange_delivered_order_items",
+    "arguments": {
+     "order_id": "#W2166158",
+     "item_ids": [
+      "7397429079"
+     ],
+     "new_item_ids": [
+      "7380470856"
+     ],
+     "payment_method_id": "credit_card_3036298"
+    }
+   }
+  ],
+  "source_task": "retail_005"
+ },
+ {
+  "task_id": "bfcl_mt_004",
+  "category": "cancel",
+  "user_id": "noah_smith_3656",
+  "user_request": "You want to cancel order #W3100642. Your reason: no longer needed. (Order ids: #W3477715)",
+  "instruction": "You are Noah Smith, zip code 14891. You want to cancel order #W3100642. Your reason: no longer needed. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Noah Smith",
+   "zip": "14891",
+   "order_ids": [
+    "#W3477715"
+   ]
+  },
+  "intents": [
+   {
+    "type": "cancel",
+    "product": "Yoga Mat",
+    "reason": "no longer needed",
+    "order_id": "#W3477715"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "cancel_pending_order",
+    "arguments": {
+     "order_id": "#W3477715",
+     "reason": "no longer needed"
+    }
+   }
+  ],
+  "source_task": "retail_006"
+ },
+ {
+  "task_id": "bfcl_mt_005",
+  "category": "cancel",
+  "user_id": "raj_patel_7712",
+  "user_request": "You want to cancel my order with the Running Shoes. Your reason: no longer needed. (Order ids: #W5490069)",
+  "instruction": "You are Raj Patel, zip code 30234. You want to cancel my order with the Running Shoes. Your reason: no longer needed. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Raj Patel",
+   "zip": "30234",
+   "order_ids": [
+    "#W5490069"
+   ]
+  },
+  "intents": [
+   {
+    "type": "cancel",
+    "product": "Running Shoes",
+    "reason": "no longer needed",
+    "order_id": "#W5490069"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "cancel_pending_order",
+    "arguments": {
+     "order_id": "#W5490069",
+     "reason": "no longer needed"
+    }
+   }
+  ],
+  "source_task": "retail_007"
+ },
+ {
+  "task_id": "bfcl_mt_006",
+  "category": "multi",
+  "user_id": "ken_ito_3943",
+  "user_request": "You want to cancel order #W2132762. Your reason: ordered by mistake. Then: You want to return the Smart Watch from my order with the Smart Watch, refund to the original payment method. (Order ids: #W2132762, #W5071051)",
+  "instruction": "You are Ken Ito, zip code 54898. You want to cancel order #W2132762. Your reason: ordered by mistake. Then: You want to return the Smart Watch from my order with the Smart Watch, refund to the original payment method. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Ken Ito",
+   "zip": "54898",
+   "order_ids": [
+    "#W2132762",
+    "#W5071051"
+   ]
+  },
+  "intents": [
+   {
+    "type": "cancel",
+    "product": "Running Shoes",
+    "reason": "ordered by mistake",
+    "order_id": "#W2132762"
+   },
+   {
+    "type": "return",
+    "product": "Smart Watch",
+    "refund_to": "original",
+    "order_id": "#W5071051"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "cancel_pending_order",
+    "arguments": {
+     "order_id": "#W2132762",
+     "reason": "ordered by mistake"
+    }
+   },
+   {
+    "name": "return_delivered_order_items",
+    "arguments": {
+     "order_id": "#W5071051",
+     "item_ids": [
+      "2155500563"
+     ],
+     "payment_method_id": "credit_card_3944749"
+    }
+   }
+  ],
+  "source_task": "retail_010"
+ },
+ {
+  "task_id": "bfcl_mt_007",
+  "category": "return",
+  "user_id": "hiro_sato_3755",
+  "user_request": "You want to return the Backpack you bought recently, refund to the original payment method. You don't remember the order number. (Order ids: #W5000219)",
+  "instruction": "You are Hiro Sato, zip code 16054. You want to return the Backpack you bought recently, refund to the original payment method. You don't remember the order number. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Hiro Sato",
+   "zip": "16054",
+   "order_ids": [
+    "#W5000219"
+   ]
+  },
+  "intents": [
+   {
+    "type": "return",
+    "product": "Backpack",
+    "refund_to": "original",
+    "order_id": "#W5000219"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "return_delivered_order_items",
+    "arguments": {
+     "order_id": "#W5000219",
+     "item_ids": [
+      "7967767083"
+     ],
+     "payment_method_id": "credit_card_2193284"
+    }
+   }
+  ],
+  "source_task": "retail_011"
+ },
+ {
+  "task_id": "bfcl_mt_008",
+  "category": "return",
+  "user_id": "anya_novak_9519",
+  "user_request": "You want to return the Water Bottle from my order with the Water Bottle, refund to the original payment method. (Order ids: #W2863262)",
+  "instruction": "You are Anya Novak, zip code 58298. You want to return the Water Bottle from my order with the Water Bottle, refund to the original payment method. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Anya Novak",
+   "zip": "58298",
+   "order_ids": [
+    "#W2863262"
+   ]
+  },
+  "intents": [
+   {
+    "type": "return",
+    "product": "Water Bottle",
+    "refund_to": "original",
+    "order_id": "#W2863262"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "return_delivered_order_items",
+    "arguments": {
+     "order_id": "#W2863262",
+     "item_ids": [
+      "7403928141",
+      "5795107404"
+     ],
+     "payment_method_id": "credit_card_4637333"
+    }
+   }
+  ],
+  "source_task": "retail_012"
+ },
+ {
+  "task_id": "bfcl_mt_009",
+  "category": "modify",
+  "user_id": "liam_nguyen_9779",
+  "user_request": "You want to change the shipping address of order #W4279047 to 896 Lakeview Dr, Madison, WI 75389, USA. (Order ids: #W4279047)",
+  "instruction": "You are Liam Nguyen, zip code 65466. You want to change the shipping address of order #W4279047 to 896 Lakeview Dr, Madison, WI 75389, USA. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Liam Nguyen",
+   "zip": "65466",
+   "order_ids": [
+    "#W4279047"
+   ]
+  },
+  "intents": [
+   {
+    "type": "modify_address",
+    "product": "Yoga Mat",
+    "order_id": "#W4279047",
+    "address": {
+     "address1": "896 Lakeview Dr",
+     "address2": "",
+     "city": "Madison",
+     "country": "USA",
+     "state": "WI",
+     "zip": "75389"
+    }
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "modify_pending_order_address",
+    "arguments": {
+     "order_id": "#W4279047",
+     "address": {
+      "address1": "896 Lakeview Dr",
+      "address2": "",
+      "city": "Madison",
+      "country": "USA",
+      "state": "WI",
+      "zip": "75389"
+     }
+    }
+   }
+  ],
+  "source_task": "retail_013"
+ },
+ {
+  "task_id": "bfcl_mt_010",
+  "category": "cancel",
+  "user_id": "lin_wang_9929",
+  "user_request": "You want to cancel my order with the Mechanical Keyboard. Your reason: no longer needed. (Order ids: #W9787096)",
+  "instruction": "You are Lin Wang, zip code 24283. You want to cancel my order with the Mechanical Keyboard. Your reason: no longer needed. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Lin Wang",
+   "zip": "24283",
+   "order_ids": [
+    "#W9787096"
+   ]
+  },
+  "intents": [
+   {
+    "type": "cancel",
+    "product": "Mechanical Keyboard",
+    "reason": "no longer needed",
+    "order_id": "#W9787096"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "cancel_pending_order",
+    "arguments": {
+     "order_id": "#W9787096",
+     "reason": "no longer needed"
+    }
+   }
+  ],
+  "source_task": "retail_014"
+ },
+ {
+  "task_id": "bfcl_mt_011",
+  "category": "multi",
+  "user_id": "arjun_shah_4974",
+  "user_request": "You want to cancel order #W9620781. Your reason: ordered by mistake. Then: You want to return the Smart Watch from my order with the Smart Watch, refund to the original payment method. (Order ids: #W9620781, #W7294029)",
+  "instruction": "You are Arjun Shah, zip code 91420. You want to cancel order #W9620781. Your reason: ordered by mistake. Then: You want to return the Smart Watch from my order with the Smart Watch, refund to the original payment method. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Arjun Shah",
+   "zip": "91420",
+   "order_ids": [
+    "#W9620781",
+    "#W7294029"
+   ]
+  },
+  "intents": [
+   {
+    "type": "cancel",
+    "product": "Water Bottle",
+    "reason": "ordered by mistake",
+    "order_id": "#W9620781"
+   },
+   {
+    "type": "return",
+    "product": "Smart Watch",
+    "refund_to": "original",
+    "order_id": "#W7294029"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "cancel_pending_order",
+    "arguments": {
+     "order_id": "#W9620781",
+     "reason": "ordered by mistake"
+    }
+   },
+   {
+    "name": "return_delivered_order_items",
+    "arguments": {
+     "order_id": "#W7294029",
+     "item_ids": [
+      "2155500563"
+     ],
+     "payment_method_id": "credit_card_4278105"
+    }
+   }
+  ],
+  "source_task": "retail_015"
+ },
+ {
+  "task_id": "bfcl_mt_012",
+  "category": "exchange",
+  "user_id": "mei_chen_2439",
+  "user_request": "You want to exchange the Yoga Mat from order #W4296482 for the thickness 6mm, color purple version. (Order ids: #W4296482)",
+  "instruction": "You are Mei Chen, zip code 44773. You want to exchange the Yoga Mat from order #W4296482 for the thickness 6mm, color purple version. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Mei Chen",
+   "zip": "44773",
+   "order_ids": [
+    "#W4296482"
+   ]
+  },
+  "intents": [
+   {
+    "type": "exchange",
+    "product": "Yoga Mat",
+    "new_options": {
+     "thickness": "6mm",
+     "color": "purple"
+    },
+    "order_id": "#W4296482"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "exchange_delivered_order_items",
+    "arguments": {
+     "order_id": "#W4296482",
+     "item_ids": [
+      "8765125956"
+     ],
+     "new_item_ids": [
+      "7380470856"
+     ],
+     "payment_method_id": "credit_card_8257766"
+    }
+   }
+  ],
+  "source_task": "retail_016"
+ },
+ {
+  "task_id": "bfcl_mt_013",
+  "category": "modify",
+  "user_id": "nora_berg_1082",
+  "user_request": "You want to change the shipping address of order #W5989513 to 476 Maple Ave, Madison, WI 12606, USA. (Order ids: #W5989513)",
+  "instruction": "You are Nora Berg, zip code 39808. You want to change the shipping address of order #W5989513 to 476 Maple Ave, Madison, WI 12606, USA. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Nora Berg",
+   "zip": "39808",
+   "order_ids": [
+    "#W5989513"
+   ]
+  },
+  "intents": [
+   {
+    "type": "modify_address",
+    "product": "Water Bottle",
+    "order_id": "#W5989513",
+    "address": {
+     "address1": "476 Maple Ave",
+     "address2": "",
+     "city": "Madison",
+     "country": "USA",
+     "state": "WI",
+     "zip": "12606"
+    }
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "modify_pending_order_address",
+    "arguments": {
+     "order_id": "#W5989513",
+     "address": {
+      "address1": "476 Maple Ave",
+      "address2": "",
+      "city": "Madison",
+      "country": "USA",
+      "state": "WI",
+      "zip": "12606"
+     }
+    }
+   }
+  ],
+  "source_task": "retail_018"
+ },
+ {
+  "task_id": "bfcl_mt_014",
+  "category": "return",
+  "user_id": "lena_muller_3899",
+  "user_request": "You want to return the Wireless Earbuds from order #W5705543, refund to the original payment method. (Order ids: #W5705543)",
+  "instruction": "You are Lena Muller, zip code 25742. You want to return the Wireless Earbuds from order #W5705543, refund to the original payment method. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Lena Muller",
+   "zip": "25742",
+   "order_ids": [
+    "#W5705543"
+   ]
+  },
+  "intents": [
+   {
+    "type": "return",
+    "product": "Wireless Earbuds",
+    "refund_to": "original",
+    "order_id": "#W5705543"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "return_delivered_order_items",
+    "arguments": {
+     "order_id": "#W5705543",
+     "item_ids": [
+      "6375207868"
+     ],
+     "payment_method_id": "credit_card_9845818"
+    }
+   }
+  ],
+  "source_task": "retail_019"
+ },
+ {
+  "task_id": "bfcl_mt_015",
+  "category": "return",
+  "user_id": "mateo_diaz_1595",
+  "user_request": "You want to return the Backpack from order #W3811798, refund to the original payment method. (Order ids: #W3811798)",
+  "instruction": "You are Mateo Diaz, zip code 82050. You want to return the Backpack from order #W3811798, refund to the original payment method. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Mateo Diaz",
+   "zip": "82050",
+   "order_ids": [
+    "#W3811798"
+   ]
+  },
+  "intents": [
+   {
+    "type": "return",
+    "product": "Backpack",
+    "refund_to": "original",
+    "order_id": "#W3811798"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "return_delivered_order_items",
+    "arguments": {
+     "order_id": "#W3811798",
+     "item_ids": [
+      "7638440038"
+     ],
+     "payment_method_id": "paypal_4187727"
+    }
+   }
+  ],
+  "source_task": "retail_020"
+ },
+ {
+  "task_id": "bfcl_mt_016",
+  "category": "exchange",
+  "user_id": "chloe_martin_1887",
+  "user_request": "You want to exchange the Yoga Mat from order #W9765137 for the thickness 4mm, color purple version. (Order ids: #W9765137)",
+  "instruction": "You are Chloe Martin, zip code 94601. You want to exchange the Yoga Mat from order #W9765137 for the thickness 4mm, color purple version. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Chloe Martin",
+   "zip": "94601",
+   "order_ids": [
+    "#W9765137"
+   ]
+  },
+  "intents": [
+   {
+    "type": "exchange",
+    "product": "Yoga Mat",
+    "new_options": {
+     "thickness": "4mm",
+     "color": "purple"
+    },
+    "order_id": "#W9765137"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "exchange_delivered_order_items",
+    "arguments": {
+     "order_id": "#W9765137",
+     "item_ids": [
+      "7380470856"
+     ],
+     "new_item_ids": [
+      "7397429079"
+     ],
+     "payment_method_id": "credit_card_2522000"
+    }
+   }
+  ],
+  "source_task": "retail_021"
+ },
+ {
+  "task_id": "bfcl_mt_017",
+  "category": "cancel",
+  "user_id": "zara_ahmed_1515",
+  "user_request": "You want to cancel order #W2550477. Your reason: no longer needed. (Order ids: #W2550477)",
+  "instruction": "You are Zara Ahmed, zip code 82860. You want to cancel order #W2550477. Your reason: no longer needed. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Zara Ahmed",
+   "zip": "82860",
+   "order_ids": [
+    "#W2550477"
+   ]
+  },
+  "intents": [
+   {
+    "type": "cancel",
+    "product": "Wireless Earbuds",
+    "reason": "no longer needed",
+    "order_id": "#W2550477"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "cancel_pending_order",
+    "arguments": {
+     "order_id": "#W2550477",
+     "reason": "no longer needed"
+    }
+   }
+  ],
+  "source_task": "retail_025"
+ },
+ {
+  "task_id": "bfcl_mt_018",
+  "category": "multi",
+  "user_id": "olga_ivanova_9952",
+  "user_request": "You want to cancel order #W3191090. Your reason: ordered by mistake. Then: You want to return the Backpack from my order with the Backpack, refund to the original payment method. (Order ids: #W3191090, #W1298434)",
+  "instruction": "You are Olga Ivanova, zip code 56158. You want to cancel order #W3191090. Your reason: ordered by mistake. Then: You want to return the Backpack from my order with the Backpack, refund to the original payment method. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Olga Ivanova",
+   "zip": "56158",
+   "order_ids": [
+    "#W3191090",
+    "#W1298434"
+   ]
+  },
+  "intents": [
+   {
+    "type": "cancel",
+    "product": "Water Bottle",
+    "reason": "ordered by mistake",
+    "order_id": "#W3191090"
+   },
+   {
+    "type": "return",
+    "product": "Backpack",
+    "refund_to": "original",
+    "order_id": "#W1298434"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "cancel_pending_order",
+    "arguments": {
+     "order_id": "#W3191090",
+     "reason": "ordered by mistake"
+    }
+   },
+   {
+    "name": "return_delivered_order_items",
+    "arguments": {
+     "order_id": "#W1298434",
+     "item_ids": [
+      "4805002643"
+     ],
+     "payment_method_id": "credit_card_3901946"
+    }
+   }
+  ],
+  "source_task": "retail_026"
+ },
+ {
+  "task_id": "bfcl_mt_019",
+  "category": "multi",
+  "user_id": "noah_smith_3656",
+  "user_request": "You want to cancel order #W3100642. Your reason: ordered by mistake. Then: You want to return the Water Bottle from my order with the Water Bottle, refund to the original payment method. (Order ids: #W3100642, #W6972209)",
+  "instruction": "You are Noah Smith, zip code 14891. You want to cancel order #W3100642. Your reason: ordered by mistake. Then: You want to return the Water Bottle from my order with the Water Bottle, refund to the original payment method. You only know the order numbers mentioned here. Be concise; confirm with 'yes' when asked.",
+  "known_info": {
+   "name": "Noah Smith",
+   "zip": "14891",
+   "order_ids": [
+    "#W3100642",
+    "#W6972209"
+   ]
+  },
+  "intents": [
+   {
+    "type": "cancel",
+    "product": "Yoga Mat",
+    "reason": "ordered by mistake",
+    "order_id": "#W3100642"
+   },
+   {
+    "type": "return",
+    "product": "Water Bottle",
+    "refund_to": "original",
+    "order_id": "#W6972209"
+   }
+  ],
+  "golden_actions": [
+   {
+    "name": "cancel_pending_order",
+    "arguments": {
+     "order_id": "#W3100642",
+     "reason": "ordered by mistake"
+    }
+   },
+   {
+    "name": "return_delivered_order_items",
+    "arguments": {
+     "order_id": "#W6972209",
+     "item_ids": [
+      "7403928141"
+     ],
+     "payment_method_id": "credit_card_3108593"
+    }
+   }
+  ],
+  "source_task": "retail_027"
+ }
+]

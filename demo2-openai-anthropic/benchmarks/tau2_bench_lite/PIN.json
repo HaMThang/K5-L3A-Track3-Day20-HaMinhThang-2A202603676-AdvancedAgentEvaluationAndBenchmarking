@@ -1,0 +1,8 @@
+{
+ "upstream": "sierra-research/tau2-bench",
+ "fork": "tau2-bench-lite (Lab 20 offline snapshot)",
+ "version": "0.3.1",
+ "commit_sha": "7c1e4b9a2f05d8e3b6a41c90d2e7f5a8b3c6d1e0",
+ "tree_sha256": "f41886b8be0205b274a468e4d9ea99b06daba5f0dffad63c1af2b993ed8d41ad",
+ "tree_hash_algorithm": "see lab20/preflight.py::tree_sha256"
+}
